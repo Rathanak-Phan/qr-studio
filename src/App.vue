@@ -137,6 +137,15 @@
               {{ t(`app.tabs.${tItem.id}`) }}
             </button>
             <span class="text-zinc-300 dark:text-zinc-700">|</span>
+            <button
+              type="button"
+              @click="showFeedback = true"
+              class="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer"
+            >
+              <MessageSquareHeart class="w-3 h-3" />
+              {{ t("app.footer.feedback") }}
+            </button>
+            <span class="text-zinc-300 dark:text-zinc-700">|</span>
             <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
               <Lock class="w-3 h-3" />
               {{ t("app.footer.privacy") }}
@@ -179,6 +188,13 @@
       </div>
     </nav>
 
+    <!-- Feedback Modal (Exit-intent + Manual trigger) -->
+    <FeedbackModal
+      :open="showFeedback"
+      @skip="dismissFeedback"
+      @submitted="dismissFeedback"
+    />
+
     <!-- Toast Notifications -->
     <div class="fixed bottom-20 sm:bottom-4 right-3 sm:right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-1.5rem)]">
       <div
@@ -199,13 +215,14 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
-import { QrCode, ScanLine, Layers, History, Sun, Moon, Download, WifiOff, ShieldCheck, Lock } from "lucide-vue-next";
+import { QrCode, ScanLine, Layers, History, Sun, Moon, Download, WifiOff, ShieldCheck, Lock, MessageSquareHeart } from "lucide-vue-next";
 import QrGenerator from "./features/generator/QrGenerator.vue";
 import QrScanner from "./features/scanner/QrScanner.vue";
 import BatchTools from "./features/batch/BatchTools.vue";
 import HistoryPanel from "./features/history/HistoryPanel.vue";
 import SharedImageViewer from "./features/shared/SharedImageViewer.vue";
 import PortfolioCard from "./features/shared/PortfolioCard.vue";
+import FeedbackModal from "./features/shared/FeedbackModal.vue";
 import { useTheme } from "./composables/useTheme";
 import { useHistory } from "./composables/useHistory";
 import { useToast } from "./composables/useToast";
@@ -222,6 +239,35 @@ const generatorPrefill = ref(null);
 const deferredPrompt = ref(null);
 const isOnline = ref(typeof navigator !== "undefined" ? navigator.onLine : true);
 const sharedImage = ref(null);
+const showFeedback = ref(false);
+
+const FEEDBACK_SEEN_KEY = "qr-studio-feedback-seen";
+let readyForExitPrompt = false;
+let exitTimer = null;
+
+function dismissFeedback() {
+  showFeedback.value = false;
+  try {
+    localStorage.setItem(FEEDBACK_SEEN_KEY, "1");
+  } catch {
+    // ignore
+  }
+}
+
+function handleExitIntent(e) {
+  if (!readyForExitPrompt || showFeedback.value || sharedImage.value) return;
+  if (e.relatedTarget || e.clientY > 12) return;
+  try {
+    if (localStorage.getItem(FEEDBACK_SEEN_KEY)) return;
+  } catch {
+    // ignore
+  }
+  showFeedback.value = true;
+}
+
+function handleKeydown(e) {
+  if (e.key === "Escape" && showFeedback.value) dismissFeedback();
+}
 
 const tabs = [
   { id: "generate", label: "Generate", icon: QrCode },
@@ -267,6 +313,11 @@ function updateOnline() {
 
 onMounted(() => {
   syncHashImage();
+  exitTimer = setTimeout(() => {
+    readyForExitPrompt = true;
+  }, 3000);
+  document.addEventListener("mouseout", handleExitIntent);
+  window.addEventListener("keydown", handleKeydown);
   window.addEventListener("hashchange", syncHashImage);
   window.addEventListener("beforeinstallprompt", handleBeforeInstall);
   window.addEventListener("online", updateOnline);
@@ -274,6 +325,9 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  clearTimeout(exitTimer);
+  document.removeEventListener("mouseout", handleExitIntent);
+  window.removeEventListener("keydown", handleKeydown);
   window.removeEventListener("hashchange", syncHashImage);
   window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
   window.removeEventListener("online", updateOnline);

@@ -16,7 +16,7 @@ function getInitialLocale() {
   } catch {
     // ignore
   }
-  return "en";
+  return "km";
 }
 
 const locale = ref(getInitialLocale());

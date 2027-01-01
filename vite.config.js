@@ -18,7 +18,7 @@ export default defineConfig({
         theme_color: "#2563eb",
         background_color: "#0f172a",
         display: "standalone",
-        start_url: "/",
+        start_url: "/?lang=km",
         icons: [
           {
             src: "/logo.png",
@@ -36,6 +36,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        navigateFallback: "/index.html",
+        ignoreURLParametersMatching: [/^lang$/],
       },
     }),
   ],
