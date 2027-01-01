@@ -22,7 +22,8 @@
         <div>
           <label class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">{{ t("generator.form.security") }}</label>
           <select v-model="fields.encryption" class="w-full px-3 py-2 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-sm">
-            <option value="WPA">WPA / WPA2 / WPA3</option>
+            <option value="WPA">WPA / WPA2 (Standard)</option>
+            <option value="SAE">WPA3 Only (SAE)</option>
             <option value="WEP">WEP</option>
             <option value="nopass">Open (No Password)</option>
           </select>

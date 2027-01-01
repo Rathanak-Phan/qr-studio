@@ -16,13 +16,13 @@
             {{ t("generator.clearFields") }}
           </button>
         </div>
-        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+        <div class="flex overflow-x-auto no-scrollbar gap-1.5 pb-1 sm:pb-0 sm:grid sm:grid-cols-4 sm:overflow-visible">
           <button
             v-for="tpl in TEMPLATES"
             :key="tpl.id"
             type="button"
             @click="activeType = tpl.id"
-            class="flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-medium border transition-all cursor-pointer"
+            class="shrink-0 sm:shrink flex items-center justify-center gap-1.5 px-3 sm:px-2 py-2 sm:py-1.5 rounded-md text-xs font-medium border transition-all cursor-pointer"
             :class="
               activeType === tpl.id
                 ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
@@ -30,7 +30,7 @@
             "
           >
             <component :is="tpl.icon" class="w-3.5 h-3.5 shrink-0" />
-            <span class="truncate">{{ t(`generator.templates.${tpl.id}`) }}</span>
+            <span class="whitespace-nowrap sm:truncate">{{ t(`generator.templates.${tpl.id}`) }}</span>
           </button>
         </div>
       </div>
@@ -72,7 +72,27 @@
           </div>
         </div>
 
-        <div class="w-full aspect-square max-w-[300px] rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 preview-grid flex flex-col items-center justify-center p-4 overflow-hidden">
+        <!-- Direct Above-QR Text Input -->
+        <div class="relative w-full mb-2">
+          <input
+            v-model="style.topText"
+            type="text"
+            maxlength="40"
+            :placeholder="t('generator.aboveQrPlaceholder')"
+            class="w-full px-3 py-1.5 pr-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 text-xs text-center"
+          />
+          <button
+            v-if="style.topText"
+            type="button"
+            @click="style.topText = ''"
+            aria-label="Clear top text"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+          >
+            <X class="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div class="w-full aspect-square max-w-[260px] sm:max-w-[300px] rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 preview-grid flex flex-col items-center justify-center p-3 sm:p-4 overflow-hidden">
           <canvas v-show="payload" ref="qrCanvas" class="max-w-full max-h-full object-contain rounded-sm shadow-sm"></canvas>
           <div v-if="!payload" class="text-center text-zinc-400 dark:text-zinc-500 space-y-3 px-4">
             <QrCode class="w-10 h-10 mx-auto opacity-35" />
@@ -86,6 +106,26 @@
               {{ t("generator.trySample") }}
             </button>
           </div>
+        </div>
+
+        <!-- Direct Below-QR Text Input -->
+        <div class="relative w-full mt-2">
+          <input
+            v-model="style.caption"
+            type="text"
+            maxlength="40"
+            :placeholder="t('generator.belowQrPlaceholder')"
+            class="w-full px-3 py-1.5 pr-7 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 text-xs text-center"
+          />
+          <button
+            v-if="style.caption"
+            type="button"
+            @click="style.caption = ''"
+            aria-label="Clear bottom text"
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 cursor-pointer"
+          >
+            <X class="w-3.5 h-3.5" />
+          </button>
         </div>
 
         <div v-if="payload" class="w-full mt-3 space-y-2">
@@ -159,7 +199,7 @@ import { ref, reactive, computed, watch, nextTick } from "vue";
 import { Html5Qrcode } from "html5-qrcode";
 import {
   QrCode, Sparkles, CheckCircle2, AlertTriangle, ScanSearch,
-  Download, FileCode, Printer, Copy, BookmarkPlus, Share2,
+  Download, FileCode, Printer, Copy, BookmarkPlus, Share2, X,
 } from "lucide-vue-next";
 import PayloadForm from "./PayloadForm.vue";
 import StyleStudio from "./StyleStudio.vue";

@@ -1,27 +1,39 @@
 <template>
   <div class="p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-3.5">
-    <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5">
         <Palette class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
         <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300">
           {{ t("generator.style.title") }}
         </span>
       </div>
-      <div class="flex items-center gap-2">
-        <button
-          v-for="sp in STYLE_PRESETS"
-          :key="sp.name"
-          type="button"
-          :title="sp.name"
-          @click="$emit('apply-preset', sp)"
-          class="px-2 py-0.5 rounded text-[11px] font-medium border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-500 transition-colors cursor-pointer"
-        >
-          {{ sp.name }}
-        </button>
-        <button type="button" @click="$emit('reset-style')" class="text-xs text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
-          {{ t("generator.style.reset") }}
-        </button>
-      </div>
+      <button type="button" @click="onReset" class="inline-flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
+        <RotateCcw class="w-3 h-3" />
+        {{ t("generator.style.reset") }}
+      </button>
+    </div>
+
+    <!-- All Style Presets (Wrapping Pills with Live Color Swatch) -->
+    <div class="flex flex-wrap gap-1.5">
+      <button
+        v-for="sp in STYLE_PRESETS"
+        :key="sp.name"
+        type="button"
+        :title="sp.name"
+        @click="selectPreset(sp)"
+        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all cursor-pointer"
+        :class="
+          activePreset === sp.name
+            ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
+            : 'border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-blue-400'
+        "
+      >
+        <span
+          class="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
+          :style="{ backgroundColor: sp.frameColor || sp.fgColor }"
+        ></span>
+        <span>{{ sp.name }}</span>
+      </button>
     </div>
 
     <!-- Style Sub-Tabs -->
@@ -46,7 +58,7 @@
     <div v-if="activeTab === 'shapes'" class="space-y-3">
       <div>
         <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1.5">{{ t("generator.style.bodyPattern") }}</label>
-        <div class="grid grid-cols-5 gap-1.5">
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
           <button
             v-for="opt in DOT_OPTIONS"
             :key="opt.id"
@@ -142,6 +154,15 @@
           </label>
         </div>
 
+        <div>
+          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">{{ t("generator.style.frameColor") }}</label>
+          <label class="flex items-center gap-2 px-2 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 cursor-pointer">
+            <span class="w-4 h-4 rounded-sm border border-zinc-300 dark:border-zinc-600 shrink-0" :style="{ backgroundColor: style.frameColor }"></span>
+            <span class="text-xs font-mono uppercase truncate">{{ style.frameColor }}</span>
+            <input v-model="style.frameColor" type="color" class="sr-only" />
+          </label>
+        </div>
+
         <div v-if="style.customEyeColor">
           <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">{{ t("generator.style.cornerEyes") }}</label>
           <label class="flex items-center gap-2 px-2 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 cursor-pointer">
@@ -230,22 +251,37 @@
 
     <!-- SUB-TAB 4: FRAME & ISO PRINT -->
     <div v-else-if="activeTab === 'frame'" class="space-y-3">
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div>
-          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">Frame Style</label>
+          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">{{ t("generator.style.topName") }}</label>
+          <input v-model="style.topText" type="text" maxlength="40" :placeholder="t('generator.style.topNamePlaceholder')" class="w-full px-2.5 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">{{ t("generator.style.bottomName") }}</label>
+          <input v-model="style.caption" type="text" maxlength="40" :placeholder="t('generator.style.bottomNamePlaceholder')" class="w-full px-2.5 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">{{ t("generator.style.frameStyle") }}</label>
           <select v-model="style.frameStyle" class="w-full px-2.5 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs">
-            <option value="none">None</option>
-            <option value="bottom">Bottom Label</option>
-            <option value="banner">Color Banner</option>
-            <option value="box">Border Box</option>
+            <option value="label">{{ t("generator.style.framePlain") }}</option>
+            <option value="banner">{{ t("generator.style.frameBanner") }}</option>
+            <option value="box">{{ t("generator.style.frameBox") }}</option>
+            <option value="khmer">{{ t("generator.style.frameKhmer") }}</option>
+            <option value="khmer-gold">{{ t("generator.style.frameKhmerGold") }}</option>
+            <option value="khmer-temple">{{ t("generator.style.frameKhmerTemple") }}</option>
+            <option value="khmer-palace">{{ t("generator.style.frameKhmerPalace") }}</option>
+            <option value="khmer-ribbon">{{ t("generator.style.frameKhmerRibbon") }}</option>
+            <option value="khmer-lotus">{{ t("generator.style.frameKhmerLotus") }}</option>
+            <option value="khqr-card">{{ t("generator.style.frameKhqr") }}</option>
+            <option value="cyber-corners">{{ t("generator.style.frameCyber") }}</option>
+            <option value="polaroid">{{ t("generator.style.framePolaroid") }}</option>
           </select>
         </div>
         <div>
-          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">Frame Caption</label>
-          <input v-model="style.caption" type="text" maxlength="40" placeholder="SCAN ME" class="w-full px-2.5 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs" />
-        </div>
-        <div>
-          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">Frame Color</label>
+          <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1">{{ t("generator.style.frameColor") }}</label>
           <label class="flex items-center gap-2 px-2 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 cursor-pointer">
             <span class="w-4 h-4 rounded-sm border border-zinc-300 dark:border-zinc-600 shrink-0" :style="{ backgroundColor: style.frameColor }"></span>
             <span class="text-xs font-mono uppercase truncate">{{ style.frameColor }}</span>
@@ -295,7 +331,7 @@
 
 <script setup>
 import { ref } from "vue";
-import { Palette, ImagePlus, X, AlertTriangle } from "lucide-vue-next";
+import { Palette, ImagePlus, X, AlertTriangle, RotateCcw } from "lucide-vue-next";
 import {
   STYLE_TABS,
   DOT_OPTIONS,
@@ -314,7 +350,18 @@ defineProps({
 
 const emit = defineEmits(["apply-preset", "reset-style", "upload-logo", "remove-logo"]);
 const activeTab = ref("shapes");
+const activePreset = ref("Classic");
 const logoInput = ref(null);
+
+function selectPreset(sp) {
+  activePreset.value = sp.name;
+  emit("apply-preset", sp);
+}
+
+function onReset() {
+  activePreset.value = "Classic";
+  emit("reset-style");
+}
 
 function onRemoveLogo() {
   if (logoInput.value) logoInput.value.value = "";

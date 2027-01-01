@@ -1,23 +1,23 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
+  <div class="min-h-[100dvh] flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
     <!-- Top Header -->
-    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-zinc-950/85 border-b border-zinc-200 dark:border-zinc-800/90">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200 dark:border-zinc-800/90">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <img
             src="/logo.png"
             alt="Rathanak Phan Logo"
-            class="w-9 h-9 rounded-md object-cover bg-black border border-zinc-200 dark:border-zinc-700 shadow-xs"
+            class="w-8 h-8 sm:w-9 sm:h-9 rounded-md object-cover bg-black border border-zinc-200 dark:border-zinc-700 shadow-xs shrink-0"
           />
-          <div class="flex items-baseline gap-2">
-            <h1 class="text-sm sm:text-base font-semibold tracking-tight">QR Studio</h1>
-            <span class="hidden sm:inline-block text-[11px] font-medium px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
+          <div class="flex items-baseline gap-2 min-w-0">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">QR Studio</h1>
+            <span class="hidden md:inline-block text-[11px] font-medium px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 shrink-0">
               ISO/IEC 18004:2024
             </span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <span class="hidden md:inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 px-2 py-1 rounded">
             <ShieldCheck class="w-3.5 h-3.5" />
             {{ t("app.clientSide") }}
@@ -75,11 +75,12 @@
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4">
       <SharedImageViewer v-if="sharedImage" :image="sharedImage" @close="closeSharedImage" />
 
       <template v-else>
-        <nav class="grid grid-cols-4 gap-1 p-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+        <!-- Desktop / Tablet Segmented Nav -->
+        <nav aria-label="Main navigation" class="hidden sm:grid grid-cols-4 gap-1 p-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
           <button
             v-for="tItem in tabs"
             :key="tItem.id"
@@ -96,14 +97,14 @@
             <span>{{ t(`app.tabs.${tItem.id}`) }}</span>
             <span
               v-if="tItem.id === 'history' && historyItems.length"
-              class="hidden sm:inline-flex px-1.5 py-0.5 text-[10px] font-semibold rounded bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300"
+              class="inline-flex px-1.5 py-0.5 text-[10px] font-semibold rounded bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300"
             >
               {{ historyItems.length }}
             </span>
           </button>
         </nav>
 
-        <section class="bg-white dark:bg-zinc-900/75 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 sm:p-5 shadow-xs">
+        <section class="bg-white dark:bg-zinc-900/75 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3.5 sm:p-5 shadow-xs">
           <QrGenerator v-if="activeTab === 'generate'" :prefill="generatorPrefill" />
           <QrScanner v-else-if="activeTab === 'scan'" />
           <BatchTools v-else-if="activeTab === 'batch'" />
@@ -112,8 +113,8 @@
       </template>
     </main>
 
-    <!-- Footer -->
-    <footer class="mt-8 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/60 dark:bg-zinc-950/80">
+    <!-- Footer (extra bottom padding on mobile for bottom nav bar) -->
+    <footer class="mt-6 sm:mt-8 pb-20 sm:pb-0 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/60 dark:bg-zinc-950/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
         <div class="space-y-2 flex-1">
           <div class="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
@@ -147,8 +148,39 @@
       </div>
     </footer>
 
+    <!-- Mobile Fixed Bottom Navigation -->
+    <nav
+      v-if="!sharedImage"
+      aria-label="Mobile navigation"
+      class="sm:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-white/95 dark:bg-zinc-950/95 border-t border-zinc-200 dark:border-zinc-800 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+    >
+      <div class="grid grid-cols-4 gap-1">
+        <button
+          v-for="tItem in tabs"
+          :key="tItem.id"
+          type="button"
+          @click="activeTab = tItem.id"
+          class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer"
+          :class="
+            activeTab === tItem.id
+              ? 'text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-500/10'
+              : 'text-zinc-500 dark:text-zinc-400'
+          "
+        >
+          <component :is="tItem.icon" class="w-4 h-4" />
+          <span class="truncate max-w-full px-1">{{ t(`app.tabs.${tItem.id}`) }}</span>
+          <span
+            v-if="tItem.id === 'history' && historyItems.length"
+            class="absolute top-1 right-2.5 px-1 text-[9px] font-bold rounded-full bg-blue-600 text-white leading-tight"
+          >
+            {{ historyItems.length > 99 ? "99+" : historyItems.length }}
+          </span>
+        </button>
+      </div>
+    </nav>
+
     <!-- Toast Notifications -->
-    <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none">
+    <div class="fixed bottom-20 sm:bottom-4 right-3 sm:right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-1.5rem)]">
       <div
         v-for="toast in toasts"
         :key="toast.id"

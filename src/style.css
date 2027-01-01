@@ -27,3 +27,12 @@
 .dark .preview-grid {
   background-image: radial-gradient(circle, rgba(113, 113, 122, 0.22) 1px, transparent 1px);
 }
+
+/* Hide scrollbars cleanly for horizontal mobile pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

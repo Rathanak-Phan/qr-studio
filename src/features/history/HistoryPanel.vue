@@ -12,7 +12,7 @@
         />
       </div>
 
-      <div class="flex items-center gap-1 overflow-x-auto">
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
         <button
           v-for="f in filters"
           :key="f.id"

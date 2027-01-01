@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { drawKhmerFrameCanvas, renderKhmerFrameSVG } from "./khmerFrame.js";
+import { drawExtraFrameCanvas, renderExtraFrameSVG } from "./extraFrames.js";
 
 function isSafeRasterDataUrl(url) {
   return typeof url === "string" && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url);
@@ -82,13 +82,22 @@ function getLayout(opts) {
   const hasTop = Boolean(topText);
   const hasBottom = Boolean(captionText);
   const hasBox = frameStyle === "box";
-  const isKhmer = frameStyle === "khmer" || frameStyle === "khmer-gold";
-  const framePad = isKhmer ? Math.round(qrSize * 0.09) : hasBox ? Math.round(qrSize * 0.045) : 0;
-  const headerHeight = hasTop ? Math.round(qrSize * 0.14) : 0;
-  const footerHeight = hasBottom ? Math.round(qrSize * 0.14) : 0;
+  const isCustomFrame = [
+    "khmer", "khmer-gold", "khmer-temple", "khmer-palace", "khmer-ribbon", "khmer-lotus",
+    "khqr-card", "cyber-corners", "polaroid",
+  ].includes(frameStyle);
+  const framePad = frameStyle.startsWith("khmer")
+    ? Math.round(qrSize * 0.1)
+    : isCustomFrame
+      ? Math.round(qrSize * 0.065)
+      : hasBox
+        ? Math.round(qrSize * 0.045)
+        : 0;
+  const headerHeight = hasTop || frameStyle === "khqr-card" ? Math.round(qrSize * 0.14) : 0;
+  const footerHeight = hasBottom || frameStyle === "polaroid" ? Math.round(qrSize * 0.14) : 0;
   const totalWidth = qrSize + framePad * 2;
   const totalHeight = qrSize + framePad * 2 + headerHeight + footerHeight;
-  return { qrSize, frameStyle, topText, captionText, hasTop, hasBottom, hasBox, isKhmer, framePad, headerHeight, footerHeight, totalWidth, totalHeight };
+  return { qrSize, frameStyle, topText, captionText, hasTop, hasBottom, hasBox, isCustomFrame, framePad, headerHeight, footerHeight, totalWidth, totalHeight };
 }
 
 function drawCanvasLabel(ctx, text, yTop, bandH, qrSize, framePad, totalWidth, frameStyle, fColor) {
@@ -141,7 +150,7 @@ export async function renderStyledCanvas(canvas, payload, opts) {
   const minPxPerModule = Math.max(6, Math.ceil((opts.size || 384) / totalModules));
   const effectiveSize = Math.max(opts.size || 384, totalModules * minPxPerModule);
   const layout = getLayout({ ...opts, size: effectiveSize });
-  const { qrSize, frameStyle, topText, captionText, hasTop, hasBottom, hasBox, isKhmer, framePad, headerHeight, footerHeight, totalWidth, totalHeight } = layout;
+  const { qrSize, frameStyle, topText, captionText, hasTop, hasBottom, hasBox, isCustomFrame, framePad, headerHeight, footerHeight, totalWidth, totalHeight } = layout;
 
   canvas.width = totalWidth;
   canvas.height = totalHeight;
@@ -154,8 +163,8 @@ export async function renderStyledCanvas(canvas, payload, opts) {
     ctx.fillRect(0, 0, totalWidth, totalHeight);
   }
 
-  if (isKhmer) {
-    drawKhmerFrameCanvas(ctx, totalWidth, totalHeight, qrSize, frameStyle, opts.frameColor || opts.fgColor || "#9a6b12");
+  if (isCustomFrame) {
+    drawExtraFrameCanvas(ctx, totalWidth, totalHeight, qrSize, frameStyle, opts.frameColor || opts.fgColor || "#9a6b12", headerHeight, footerHeight);
   } else if (hasBox) {
     ctx.strokeStyle = opts.frameColor || opts.fgColor || "#09090b";
     ctx.lineWidth = Math.max(3, Math.round(qrSize * 0.012));
@@ -314,8 +323,16 @@ export async function renderStyledCanvas(canvas, payload, opts) {
 
   // 4. Draw Top & Bottom Labels
   const fColor = opts.frameColor || opts.fgColor || "#09090b";
-  if (hasTop) drawCanvasLabel(ctx, topText, framePad, headerHeight, qrSize, framePad, totalWidth, frameStyle, fColor);
-  if (hasBottom) drawCanvasLabel(ctx, captionText, framePad + headerHeight + qrSize, footerHeight, qrSize, framePad, totalWidth, frameStyle, fColor);
+  if (hasTop) {
+    const isWhiteTop = frameStyle === "khqr-card" || frameStyle === "khmer-ribbon";
+    const topY = frameStyle === "khqr-card" ? 6 : frameStyle === "khmer-ribbon" ? Math.max(10, Math.round(qrSize * 0.03)) + 4 : framePad;
+    drawCanvasLabel(ctx, topText, topY, headerHeight, qrSize, framePad, totalWidth, isWhiteTop ? "label" : frameStyle, isWhiteTop ? "#ffffff" : fColor);
+  }
+  if (hasBottom) {
+    const isWhiteBot = frameStyle === "khmer-ribbon";
+    const botY = isWhiteBot ? totalHeight - Math.max(10, Math.round(qrSize * 0.03)) - footerHeight - 4 : framePad + headerHeight + qrSize;
+    drawCanvasLabel(ctx, captionText, botY, footerHeight, qrSize, framePad, totalWidth, isWhiteBot ? "label" : frameStyle, isWhiteBot ? "#ffffff" : fColor);
+  }
 
   return { version: model.version, modules: count };
 }
@@ -327,7 +344,7 @@ export function renderStyledSVG(payload, opts) {
   const model = QRCode.create(payload, { errorCorrectionLevel: opts.ecc || "M" });
   const count = model.modules.size;
   const margin = opts.quietZone ?? 4;
-  const { qrSize, frameStyle, topText, captionText, hasTop, hasBottom, hasBox, isKhmer, framePad, headerHeight, footerHeight, totalWidth, totalHeight } = getLayout(opts);
+  const { qrSize, frameStyle, topText, captionText, hasTop, hasBottom, hasBox, isCustomFrame, framePad, headerHeight, footerHeight, totalWidth, totalHeight } = getLayout(opts);
 
   const totalModules = count + margin * 2;
   const cell = qrSize / totalModules;
@@ -388,8 +405,8 @@ export function renderStyledSVG(payload, opts) {
     parts.push(`<rect width="${totalWidth}" height="${totalHeight}" fill="${bgColor}"/>`);
   }
 
-  if (isKhmer) {
-    parts.push(renderKhmerFrameSVG(totalWidth, totalHeight, qrSize, frameStyle, frameColor));
+  if (isCustomFrame) {
+    parts.push(renderExtraFrameSVG(totalWidth, totalHeight, qrSize, frameStyle, frameColor, headerHeight, footerHeight));
   } else if (hasBox) {
     const sw = Math.max(3, Math.round(qrSize * 0.012));
     parts.push(
@@ -488,8 +505,16 @@ export function renderStyledSVG(payload, opts) {
     );
   }
 
-  if (hasTop) parts.push(svgLabelMarkup(topText, framePad, headerHeight, qrSize, framePad, totalWidth, frameStyle, frameColor));
-  if (hasBottom) parts.push(svgLabelMarkup(captionText, framePad + headerHeight + qrSize, footerHeight, qrSize, framePad, totalWidth, frameStyle, frameColor));
+  if (hasTop) {
+    const isWhiteTop = frameStyle === "khqr-card" || frameStyle === "khmer-ribbon";
+    const topY = frameStyle === "khqr-card" ? 6 : frameStyle === "khmer-ribbon" ? Math.max(10, Math.round(qrSize * 0.03)) + 4 : framePad;
+    parts.push(svgLabelMarkup(topText, topY, headerHeight, qrSize, framePad, totalWidth, isWhiteTop ? "label" : frameStyle, isWhiteTop ? "#ffffff" : frameColor));
+  }
+  if (hasBottom) {
+    const isWhiteBot = frameStyle === "khmer-ribbon";
+    const botY = isWhiteBot ? totalHeight - Math.max(10, Math.round(qrSize * 0.03)) - footerHeight - 4 : framePad + headerHeight + qrSize;
+    parts.push(svgLabelMarkup(captionText, botY, footerHeight, qrSize, framePad, totalWidth, isWhiteBot ? "label" : frameStyle, isWhiteBot ? "#ffffff" : frameColor));
+  }
 
   parts.push("</svg>");
   return parts.join("");

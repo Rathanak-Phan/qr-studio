@@ -43,12 +43,17 @@ export function buildPayload(type, fields) {
     case "text":
       return (fields.text || "").trim();
     case "wifi": {
-      const ssid = (fields.ssid || "").trim();
-      if (!ssid) return "";
+      const ssid = fields.ssid || "";
+      if (!ssid.trim()) return "";
       const enc = fields.encryption || "WPA";
-      const pass = enc === "nopass" ? "" : fields.password || "";
-      const hidden = fields.hidden ? "true" : "false";
-      return `WIFI:T:${enc};S:${escapeWifi(ssid)};P:${escapeWifi(pass)};H:${hidden};;`;
+      const parts = [`T:${enc}`, `S:${escapeWifi(ssid)}`];
+      if (enc !== "nopass" && fields.password) {
+        parts.push(`P:${escapeWifi(fields.password)}`);
+      }
+      if (fields.hidden) {
+        parts.push("H:true");
+      }
+      return `WIFI:${parts.join(";")};;`;
     }
     case "vcard": {
       const first = (fields.firstName || "").trim();

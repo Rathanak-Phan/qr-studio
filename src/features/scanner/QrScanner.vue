@@ -1,12 +1,12 @@
 <template>
   <div class="space-y-4">
     <!-- Camera Controls Bar -->
-    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-2.5 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
           @click="toggleCamera"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer"
           :class="isScanning ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-blue-600 hover:bg-blue-500 text-white'"
         >
           <component :is="isScanning ? VideoOff : Video" class="w-3.5 h-3.5" />
@@ -17,7 +17,7 @@
           v-if="cameras.length > 1"
           v-model="selectedCameraId"
           @change="switchCamera"
-          class="px-2.5 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs max-w-[200px]"
+          class="flex-1 sm:flex-none px-2.5 py-2 sm:py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs sm:max-w-[200px]"
         >
           <option v-for="cam in cameras" :key="cam.id" :value="cam.id">
             {{ cam.label || `Camera ${cam.id.slice(0, 6)}` }}
@@ -82,11 +82,11 @@
           <p>{{ t("scanner.scanFromFileHint") }}</p>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" @click="pasteFromClipboard" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-500 text-xs font-medium cursor-pointer">
+      <div class="flex items-center gap-2 w-full sm:w-auto shrink-0">
+        <button type="button" @click="pasteFromClipboard" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-blue-500 text-xs font-medium cursor-pointer">
           <ClipboardPaste class="w-3.5 h-3.5" /> {{ t("scanner.paste") }}
         </button>
-        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium cursor-pointer">
+        <label class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-medium cursor-pointer">
           <ImageIcon class="w-3.5 h-3.5" /> {{ t("scanner.chooseImage") }}
           <input type="file" accept="image/*" class="hidden" @change="handleFileInput" />
         </label>

@@ -88,11 +88,11 @@
 
     <!-- BATCH SCANNER -->
     <div v-else class="space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
         <button
           type="button"
           @click="toggleBatchScan"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-medium text-white cursor-pointer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-md text-xs font-medium text-white cursor-pointer"
           :class="isBatchScanning ? 'bg-rose-600 hover:bg-rose-500' : 'bg-blue-600 hover:bg-blue-500'"
         >
           <component :is="isBatchScanning ? VideoOff : Video" class="w-3.5 h-3.5" />
