@@ -326,7 +326,7 @@ export function createDefaultStyle() {
 }
 
 export function populateSampleFields(type, fields) {
-  if (type === "url") fields.url = "https://github.com";
+  if (type === "url") fields.url = "https://rathanak-phan.vercel.app";
   else if (type === "text") fields.text = "Hello from QR Studio (ISO/IEC 18004:2024)!";
   else if (type === "wifi") {
     fields.ssid = "Studio_Guest_5G";

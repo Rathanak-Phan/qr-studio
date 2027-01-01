@@ -129,6 +129,7 @@ import { useI18n } from "../../composables/useI18n";
 import { useToast } from "../../composables/useToast";
 
 const TARGET_EMAIL = "rathanak.dev.kh@gmail.com";
+const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_KEY || "").trim();
 
 defineProps({
   open: { type: Boolean, default: false },
@@ -144,18 +145,40 @@ const category = ref("general");
 const message = ref("");
 const sending = ref(false);
 
+function openMailFallback() {
+  const subject = encodeURIComponent(`[QR Studio Feedback] ${rating.value}/5 (${category.value})`);
+  const body = encodeURIComponent(
+    `Rating: ${rating.value}/5\nTopic: ${category.value}\nLanguage: ${locale.value}\n\n${message.value.trim()}`
+  );
+  window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+  showToast(t("feedback.fallbackMail"));
+  message.value = "";
+  emit("submitted");
+}
+
 async function submitFeedback() {
   if (!message.value.trim() || sending.value) return;
+  if (!WEB3FORMS_KEY) {
+    openMailFallback();
+    return;
+  }
+
   sending.value = true;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 6000);
+
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
+      signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
       body: JSON.stringify({
-        _subject: `[QR Studio Feedback] ${rating.value}/5 ★ (${category.value})`,
+        access_key: WEB3FORMS_KEY,
+        subject: `[QR Studio Feedback] ${rating.value}/5 ★ (${category.value})`,
+        from_name: "QR Studio User",
         rating: `${rating.value} / 5`,
         topic: category.value,
         message: message.value.trim(),
@@ -164,21 +187,16 @@ async function submitFeedback() {
       }),
     });
 
-    if (!res.ok) throw new Error("Submit failed");
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success) throw new Error(data.message || "Submit failed");
 
     showToast(t("feedback.thanks"));
     message.value = "";
     emit("submitted");
   } catch {
-    // Graceful mailto fallback (e.g. if offline)
-    const subject = encodeURIComponent(`[QR Studio Feedback] ${rating.value}/5 (${category.value})`);
-    const body = encodeURIComponent(
-      `Rating: ${rating.value}/5\nTopic: ${category.value}\n\n${message.value.trim()}`
-    );
-    window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
-    showToast(t("feedback.fallbackMail"));
-    emit("submitted");
+    openMailFallback();
   } finally {
+    clearTimeout(timeoutId);
     sending.value = false;
   }
 }
