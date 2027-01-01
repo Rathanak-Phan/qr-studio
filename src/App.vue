@@ -6,8 +6,8 @@
         <div class="flex items-center gap-2.5">
           <img
             src="/logo.png"
-            alt="QR Studio Logo"
-            class="w-8 h-8 rounded-md object-contain border border-zinc-200 dark:border-zinc-700 bg-white p-0.5"
+            alt="Rathanak Phan Logo"
+            class="w-9 h-9 rounded-md object-cover bg-black border border-zinc-200 dark:border-zinc-700 shadow-xs"
           />
           <div class="flex items-baseline gap-2">
             <h1 class="text-sm sm:text-base font-semibold tracking-tight">QR Studio</h1>
@@ -114,35 +114,36 @@
 
     <!-- Footer -->
     <footer class="mt-8 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/60 dark:bg-zinc-950/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
-        <div class="space-y-1">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <div class="space-y-2 flex-1">
           <div class="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
             <QrCode class="w-4 h-4 text-blue-600 dark:text-blue-400" />
             <span>QR Studio</span>
             <span class="text-zinc-400 dark:text-zinc-600">·</span>
             <span class="text-[11px] font-normal text-zinc-500">{{ t("app.footer.subtitle") }}</span>
           </div>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 max-w-xl">
             {{ t("app.footer.standards") }}
           </p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] pt-0.5">
+            <button
+              v-for="tItem in tabs"
+              :key="tItem.id"
+              type="button"
+              @click="activeTab = tItem.id"
+              class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+            >
+              {{ t(`app.tabs.${tItem.id}`) }}
+            </button>
+            <span class="text-zinc-300 dark:text-zinc-700">|</span>
+            <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+              <Lock class="w-3 h-3" />
+              {{ t("app.footer.privacy") }}
+            </span>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px]">
-          <button
-            v-for="tItem in tabs"
-            :key="tItem.id"
-            type="button"
-            @click="activeTab = tItem.id"
-            class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-          >
-            {{ t(`app.tabs.${tItem.id}`) }}
-          </button>
-          <span class="text-zinc-300 dark:text-zinc-700">|</span>
-          <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-            <Lock class="w-3 h-3" />
-            {{ t("app.footer.privacy") }}
-          </span>
-        </div>
+        <PortfolioCard />
       </div>
     </footer>
 
@@ -172,6 +173,7 @@ import QrScanner from "./features/scanner/QrScanner.vue";
 import BatchTools from "./features/batch/BatchTools.vue";
 import HistoryPanel from "./features/history/HistoryPanel.vue";
 import SharedImageViewer from "./features/shared/SharedImageViewer.vue";
+import PortfolioCard from "./features/shared/PortfolioCard.vue";
 import { useTheme } from "./composables/useTheme";
 import { useHistory } from "./composables/useHistory";
 import { useToast } from "./composables/useToast";

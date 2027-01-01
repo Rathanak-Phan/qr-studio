@@ -1,4 +1,9 @@
 export default {
+  seo: {
+    title: "QR Studio — បង្កើត និងស្កេនកូដ QR ឥតគិតថ្លៃ (គ្មានអ៊ីនធឺណិត)",
+    description:
+      "កម្មវិធីបង្កើត និងស្កេនកូដ QR ឥតគិតថ្លៃ 100% ក្នុងកម្មវិធី។ រចនាកូដ QR ស៊ុមក្បាច់ខ្មែរ (PNG/SVG), Wi-Fi, នាមប័ណ្ណ, ផ្ទៀងផ្ទាត់ KHQR/EMVCo (CRC-16) និងការពារ Quishing។",
+  },
   app: {
     title: "QR Studio",
     clientSide: "ដំណើរការក្នុងកម្មវិធី 100%",
@@ -15,6 +20,8 @@ export default {
       standards:
         "គាំទ្រស្តង់ដារ ISO/IEC 18004:2024 Model 2, EMVCo QRCPS v1.1 (KHQR / PromptPay / VietQR / Pix / UPI), GS1 Digital Link និងប្រព័ន្ធការពារ Quishing។",
       privacy: "ទិន្នន័យមិនត្រូវបានផ្ញើចេញពីឧបករណ៍អ្នកទេ",
+      scanPortfolio: "ស្កេនដើម្បីចូលមើល Portfolio",
+      visitPortfolio: "មើលគេហទំព័រ Portfolio",
     },
   },
   generator: {

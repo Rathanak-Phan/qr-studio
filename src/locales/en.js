@@ -1,4 +1,9 @@
 export default {
+  seo: {
+    title: "QR Studio — Free Offline QR Code Generator & Scanner",
+    description:
+      "Free 100% client-side ISO/IEC 18004:2024 QR Code & Barcode Studio. Design custom & Khmer-style QR codes (PNG/SVG), inspect EMVCo/KHQR payments with CRC-16, and scan safely offline.",
+  },
   app: {
     title: "QR Studio",
     clientSide: "100% Client-Side",
@@ -15,6 +20,8 @@ export default {
       standards:
         "Supports ISO/IEC 18004:2024 Model 2, EMVCo QRCPS v1.1 (KHQR / PromptPay / VietQR / Pix / UPI), GS1 Digital Link, and Quishing Shield.",
       privacy: "No data leaves your browser",
+      scanPortfolio: "Scan to visit Portfolio",
+      visitPortfolio: "Visit Portfolio",
     },
   },
   generator: {
