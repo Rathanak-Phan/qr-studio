@@ -2,11 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/public/logo.png" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>qrcode-scanner</title>
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="theme-color" content="#2563eb" />
+    <meta
+      name="description"
+      content="Offline-first QR Code & Barcode Studio: scan, generate styled Wi-Fi/vCard/URL QR codes, batch process, and manage local history."
+    />
+    <title>QR Studio — Scanner & Generator</title>
   </head>
-  <body>
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-blue-500/20 selection:text-blue-600 dark:selection:text-blue-400">
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
   </body>

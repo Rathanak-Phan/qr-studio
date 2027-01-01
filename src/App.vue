@@ -1,58 +1,248 @@
 <template>
-  <div class="min-h-screen bg-gray-100 p-6">
-    <div class="max-w-2xl mx-auto bg-white shadow-xl p-6 rounded-xl">
-      <!-- Logo Section -->
-      <div class="flex justify-center mb-6">
-        <img
-          src="../public/logo.png"
-          alt="QR Logo"
-          class="w-32 h-32 object-contain rounded-full border-4 border-blue-200 shadow-md"
-        />
+  <div class="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-zinc-950/85 border-b border-zinc-200 dark:border-zinc-800/90">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <img
+            src="/logo.png"
+            alt="QR Studio Logo"
+            class="w-8 h-8 rounded-md object-contain border border-zinc-200 dark:border-zinc-700 bg-white p-0.5"
+          />
+          <div class="flex items-baseline gap-2">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight">QR Studio</h1>
+            <span class="hidden sm:inline-block text-[11px] font-medium px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400">
+              ISO/IEC 18004:2024
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="hidden md:inline-flex items-center gap-1 text-[11px] text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 px-2 py-1 rounded">
+            <ShieldCheck class="w-3.5 h-3.5" />
+            {{ t("app.clientSide") }}
+          </span>
+
+          <button
+            v-if="deferredPrompt"
+            type="button"
+            @click="installPWA"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium cursor-pointer transition-colors"
+          >
+            <Download class="w-3.5 h-3.5" />
+            {{ t("app.install") }}
+          </button>
+
+          <span
+            v-if="!isOnline"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 text-[11px] font-medium border border-amber-200 dark:border-amber-800"
+          >
+            <WifiOff class="w-3 h-3" />
+            {{ t("app.offline") }}
+          </span>
+
+          <!-- EN / ខ្មែរ Language Switcher -->
+          <div class="inline-flex items-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 p-0.5 text-xs">
+            <button
+              type="button"
+              @click="setLocale('en')"
+              class="px-2 py-1 rounded text-[11px] font-semibold transition-colors cursor-pointer"
+              :class="locale === 'en' ? 'bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              @click="setLocale('km')"
+              class="px-2 py-1 rounded text-[11px] font-semibold transition-colors cursor-pointer"
+              :class="locale === 'km' ? 'bg-white dark:bg-zinc-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'"
+            >
+              ខ្មែរ
+            </button>
+          </div>
+
+          <button
+            type="button"
+            @click="toggleTheme"
+            :title="isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+            class="p-2 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <Sun v-if="isDark" class="w-4 h-4 text-amber-400" />
+            <Moon v-else class="w-4 h-4 text-zinc-600" />
+          </button>
+        </div>
       </div>
-      <h1 class="text-3xl font-bold text-center mb-6">
-        QR Code Tool (Vue + Tailwind)
-      </h1>
+    </header>
 
-      <div class="flex mb-6 border-b">
-        <button
-          class="flex-1 py-2 text-center"
-          :class="[
-            tab === 'scan'
-              ? 'border-b-2 border-blue-500 font-bold'
-              : 'text-gray-500',
-          ]"
-          @click="tab = 'scan'"
-        >
-          Generate QR
-        </button>
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <SharedImageViewer v-if="sharedImage" :image="sharedImage" @close="closeSharedImage" />
 
-        <button
-          class="flex-1 py-2 text-center"
-          :class="[
-            tab === 'generate'
-              ? 'border-b-2 border-blue-500 font-bold'
-              : 'text-gray-500',
-          ]"
-          @click="tab = 'generate'"
-        >
-          Scan QR
-        </button>
+      <template v-else>
+        <nav class="grid grid-cols-4 gap-1 p-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+          <button
+            v-for="tItem in tabs"
+            :key="tItem.id"
+            type="button"
+            @click="activeTab = tItem.id"
+            class="flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs sm:text-sm font-medium transition-all cursor-pointer"
+            :class="
+              activeTab === tItem.id
+                ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs ring-1 ring-zinc-200/80 dark:ring-zinc-700'
+                : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-white/40 dark:hover:bg-zinc-800/40'
+            "
+          >
+            <component :is="tItem.icon" class="w-4 h-4 shrink-0" :class="activeTab === tItem.id ? 'text-blue-600 dark:text-blue-400' : ''" />
+            <span>{{ t(`app.tabs.${tItem.id}`) }}</span>
+            <span
+              v-if="tItem.id === 'history' && historyItems.length"
+              class="hidden sm:inline-flex px-1.5 py-0.5 text-[10px] font-semibold rounded bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300"
+            >
+              {{ historyItems.length }}
+            </span>
+          </button>
+        </nav>
+
+        <section class="bg-white dark:bg-zinc-900/75 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 sm:p-5 shadow-xs">
+          <QrGenerator v-if="activeTab === 'generate'" :prefill="generatorPrefill" />
+          <QrScanner v-else-if="activeTab === 'scan'" />
+          <BatchTools v-else-if="activeTab === 'batch'" />
+          <HistoryPanel v-else-if="activeTab === 'history'" @use-in-generator="loadIntoGenerator" />
+        </section>
+      </template>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/60 dark:bg-zinc-950/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
+            <QrCode class="w-4 h-4 text-blue-600 dark:text-blue-400" />
+            <span>QR Studio</span>
+            <span class="text-zinc-400 dark:text-zinc-600">·</span>
+            <span class="text-[11px] font-normal text-zinc-500">{{ t("app.footer.subtitle") }}</span>
+          </div>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400">
+            {{ t("app.footer.standards") }}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px]">
+          <button
+            v-for="tItem in tabs"
+            :key="tItem.id"
+            type="button"
+            @click="activeTab = tItem.id"
+            class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+          >
+            {{ t(`app.tabs.${tItem.id}`) }}
+          </button>
+          <span class="text-zinc-300 dark:text-zinc-700">|</span>
+          <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+            <Lock class="w-3 h-3" />
+            {{ t("app.footer.privacy") }}
+          </span>
+        </div>
       </div>
+    </footer>
 
-      <QrScanner v-if="tab === 'scan'" />
-      <QrGenerator v-if="tab === 'generate'" />
+    <!-- Toast Notifications -->
+    <div class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none">
+      <div
+        v-for="toast in toasts"
+        :key="toast.id"
+        class="px-3.5 py-2 rounded-md shadow-lg text-xs font-medium text-white flex items-center gap-2 border pointer-events-auto"
+        :class="
+          toast.type === 'error'
+            ? 'bg-rose-600 border-rose-500'
+            : 'bg-zinc-900 dark:bg-blue-600 border-zinc-700 dark:border-blue-500'
+        "
+      >
+        <span>{{ toast.message }}</span>
+      </div>
     </div>
   </div>
 </template>
 
-<script>
-import QrScanner from "./components/QrGenerator.vue";
-import QrGenerator from "./components/QrScanner.vue";
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from "vue";
+import { QrCode, ScanLine, Layers, History, Sun, Moon, Download, WifiOff, ShieldCheck, Lock } from "lucide-vue-next";
+import QrGenerator from "./features/generator/QrGenerator.vue";
+import QrScanner from "./features/scanner/QrScanner.vue";
+import BatchTools from "./features/batch/BatchTools.vue";
+import HistoryPanel from "./features/history/HistoryPanel.vue";
+import SharedImageViewer from "./features/shared/SharedImageViewer.vue";
+import { useTheme } from "./composables/useTheme";
+import { useHistory } from "./composables/useHistory";
+import { useToast } from "./composables/useToast";
+import { useI18n } from "./composables/useI18n";
+import { decodeImageHash } from "./utils/qrPayload";
 
-export default {
-  components: { QrScanner, QrGenerator },
-  data() {
-    return { tab: "scan" };
-  },
-};
+const { isDark, toggleTheme } = useTheme();
+const { items: historyItems } = useHistory();
+const { toasts, showToast } = useToast();
+const { locale, t, setLocale } = useI18n();
+
+const activeTab = ref("generate");
+const generatorPrefill = ref(null);
+const deferredPrompt = ref(null);
+const isOnline = ref(typeof navigator !== "undefined" ? navigator.onLine : true);
+const sharedImage = ref(null);
+
+const tabs = [
+  { id: "generate", label: "Generate", icon: QrCode },
+  { id: "scan", label: "Scan", icon: ScanLine },
+  { id: "batch", label: "Batch", icon: Layers },
+  { id: "history", label: "History", icon: History },
+];
+
+function syncHashImage() {
+  if (typeof window === "undefined") return;
+  sharedImage.value = decodeImageHash(window.location.hash);
+}
+
+function closeSharedImage() {
+  sharedImage.value = null;
+  if (typeof window !== "undefined") {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+}
+
+function loadIntoGenerator(item) {
+  generatorPrefill.value = { content: item.content, ts: Date.now() };
+  activeTab.value = "generate";
+  showToast("Loaded into Generator");
+}
+
+function handleBeforeInstall(e) {
+  e.preventDefault();
+  deferredPrompt.value = e;
+}
+
+async function installPWA() {
+  if (!deferredPrompt.value) return;
+  deferredPrompt.value.prompt();
+  const { outcome } = await deferredPrompt.value.userChoice;
+  if (outcome === "accepted") showToast("App installed!");
+  deferredPrompt.value = null;
+}
+
+function updateOnline() {
+  isOnline.value = navigator.onLine;
+}
+
+onMounted(() => {
+  syncHashImage();
+  window.addEventListener("hashchange", syncHashImage);
+  window.addEventListener("beforeinstallprompt", handleBeforeInstall);
+  window.addEventListener("online", updateOnline);
+  window.addEventListener("offline", updateOnline);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("hashchange", syncHashImage);
+  window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+  window.removeEventListener("online", updateOnline);
+  window.removeEventListener("offline", updateOnline);
+});
 </script>
