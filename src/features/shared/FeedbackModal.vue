@@ -129,7 +129,9 @@ import { useI18n } from "../../composables/useI18n";
 import { useToast } from "../../composables/useToast";
 
 const TARGET_EMAIL = "rathanak.dev.kh@gmail.com";
-const WEB3FORMS_KEY = (import.meta.env.VITE_WEB3FORMS_KEY || "").trim();
+const WEB3FORMS_KEY = (
+  import.meta.env.VITE_WEB3FORMS_KEY || "19313063-df5e-4bd6-8758-0ad78d47431c"
+).trim();
 
 defineProps({
   open: { type: Boolean, default: false },
