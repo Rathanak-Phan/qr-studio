@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-4">
+  <div class="space-y-2.5 sm:space-y-4">
     <!-- Search & Filter Bar -->
     <div class="flex flex-col sm:flex-row gap-2">
       <div class="relative flex-1">
@@ -70,7 +70,7 @@
       <div
         v-for="item in filtered"
         :key="item.id"
-        class="p-3 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 flex items-start justify-between gap-3 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
+        class="p-2.5 sm:p-3 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 flex items-start justify-between gap-2 sm:gap-3 transition-colors hover:border-zinc-300 dark:hover:border-zinc-700"
       >
         <div class="min-w-0 flex-1 space-y-1">
           <div class="flex flex-wrap items-center gap-1.5">

@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 space-y-3">
+  <div class="p-2.5 sm:p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/70 border border-zinc-200 dark:border-zinc-800 space-y-2.5 sm:space-y-3">
     <div class="flex items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300">

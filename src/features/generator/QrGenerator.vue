@@ -1,9 +1,9 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-    <!-- Left: Template, Payload Form & Custom Style Studio -->
-    <div class="lg:col-span-7 space-y-4">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-5">
+    <!-- Top/Left: Template & Payload Form -->
+    <div class="lg:col-span-7 space-y-2.5 sm:space-y-4">
       <div>
-        <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center justify-between mb-1 sm:mb-2">
           <label class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             {{ t("generator.contentType") }}
           </label>
@@ -16,13 +16,13 @@
             {{ t("generator.clearFields") }}
           </button>
         </div>
-        <div class="flex overflow-x-auto no-scrollbar gap-1.5 pb-1 sm:pb-0 sm:grid sm:grid-cols-4 sm:overflow-visible">
+        <div class="flex overflow-x-auto no-scrollbar gap-1 sm:gap-1.5 pb-0.5 sm:pb-0 sm:grid sm:grid-cols-4 sm:overflow-visible">
           <button
             v-for="tpl in TEMPLATES"
             :key="tpl.id"
             type="button"
             @click="activeType = tpl.id"
-            class="shrink-0 sm:shrink flex items-center justify-center gap-1.5 px-3 sm:px-2 py-2 sm:py-1.5 rounded-md text-xs font-medium border transition-all cursor-pointer"
+            class="shrink-0 sm:shrink flex items-center justify-center gap-1 sm:gap-1.5 px-2.5 sm:px-2 py-1.5 rounded-md text-xs font-medium border transition-all cursor-pointer"
             :class="
               activeType === tpl.id
                 ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
@@ -45,20 +45,23 @@
         @upload-image="handleEmbeddedImageUpload"
       />
 
-      <StyleStudio
-        :style="style"
-        :print-warnings="printWarnings"
-        @apply-preset="applyStylePreset"
-        @reset-style="resetStyle"
-        @upload-logo="handleLogoUpload"
-        @remove-logo="style.logoDataUrl = null"
-      />
+      <!-- Desktop Style Studio (inline on lg+) -->
+      <div class="hidden lg:block">
+        <StyleStudio
+          :style="style"
+          :print-warnings="printWarnings"
+          @apply-preset="applyStylePreset"
+          @reset-style="resetStyle"
+          @upload-logo="handleLogoUpload"
+          @remove-logo="style.logoDataUrl = null"
+        />
+      </div>
     </div>
 
-    <!-- Right: Live Preview, ISO Spec & Export -->
+    <!-- Right (and immediately below form on mobile!): Live Preview, ISO Spec & Export -->
     <div class="lg:col-span-5">
-      <div class="sticky top-20 p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 flex flex-col items-center">
-        <div class="w-full flex items-center justify-between mb-3 gap-2">
+      <div class="lg:sticky lg:top-20 p-2.5 sm:p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 flex flex-col items-center">
+        <div class="w-full flex items-center justify-between mb-2 sm:mb-3 gap-1.5 sm:gap-2">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
             {{ t("generator.livePreview") }}
           </span>
@@ -73,7 +76,7 @@
         </div>
 
         <!-- Direct Above-QR Text Input -->
-        <div class="relative w-full mb-2">
+        <div class="relative w-full mb-1.5 sm:mb-2">
           <input
             v-model="style.topText"
             type="text"
@@ -92,7 +95,7 @@
           </button>
         </div>
 
-        <div class="w-full aspect-square max-w-[260px] sm:max-w-[300px] rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 preview-grid flex flex-col items-center justify-center p-3 sm:p-4 overflow-hidden">
+        <div class="w-full aspect-square max-w-[240px] sm:max-w-[300px] rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 preview-grid flex flex-col items-center justify-center p-2.5 sm:p-4 overflow-hidden">
           <canvas v-show="payload" ref="qrCanvas" class="max-w-full max-h-full object-contain rounded-sm shadow-sm"></canvas>
           <div v-if="!payload" class="text-center text-zinc-400 dark:text-zinc-500 space-y-3 px-4">
             <QrCode class="w-10 h-10 mx-auto opacity-35" />
@@ -109,7 +112,7 @@
         </div>
 
         <!-- Direct Below-QR Text Input -->
-        <div class="relative w-full mt-2">
+        <div class="relative w-full mt-1.5 sm:mt-2">
           <input
             v-model="style.caption"
             type="text"
@@ -128,10 +131,10 @@
           </button>
         </div>
 
-        <div v-if="payload" class="w-full mt-3 space-y-2">
-          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px]">
+        <div v-if="payload" class="w-full mt-2 sm:mt-3 space-y-1.5 sm:space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-1 px-2.5 py-1.5 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px]">
             <span class="text-zinc-500 dark:text-zinc-400">{{ t("generator.printSize") }}</span>
-            <span class="font-mono text-zinc-700 dark:text-zinc-300">20cm: 2cm · 1m: 10cm · 3m: 30cm</span>
+            <span class="font-mono text-[10px] sm:text-[11px] text-zinc-700 dark:text-zinc-300">20cm: 2cm · 1m: 10cm · 3m: 30cm</span>
           </div>
 
           <button
@@ -164,7 +167,7 @@
           </button>
         </div>
 
-        <div class="w-full mt-3 grid grid-cols-2 gap-2">
+        <div class="w-full mt-2 sm:mt-3 grid grid-cols-2 gap-1.5 sm:gap-2">
           <button type="button" :disabled="!payload" @click="downloadPNG" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-medium transition-colors cursor-pointer">
             <Download class="w-3.5 h-3.5" /> {{ t("generator.png") }}
           </button>
@@ -179,7 +182,7 @@
           </button>
         </div>
 
-        <div class="w-full mt-2 flex gap-2">
+        <div class="w-full mt-1.5 sm:mt-2 flex gap-1.5 sm:gap-2">
           <button type="button" :disabled="!payload" @click="saveToHistory" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 disabled:opacity-40 text-xs font-medium transition-colors cursor-pointer">
             <BookmarkPlus class="w-3.5 h-3.5" /> {{ t("generator.saveHistory") }}
           </button>
@@ -190,6 +193,18 @@
 
         <div id="qr-verify-node" class="hidden"></div>
       </div>
+    </div>
+
+    <!-- Mobile Style Studio (below Live Preview so QR is visible immediately on phone) -->
+    <div class="lg:hidden">
+      <StyleStudio
+        :style="style"
+        :print-warnings="printWarnings"
+        @apply-preset="applyStylePreset"
+        @reset-style="resetStyle"
+        @upload-logo="handleLogoUpload"
+        @remove-logo="style.logoDataUrl = null"
+      />
     </div>
   </div>
 </template>

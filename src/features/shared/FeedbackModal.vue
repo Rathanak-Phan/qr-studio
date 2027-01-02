@@ -2,14 +2,14 @@
   <Teleport to="body">
     <div
       v-if="open"
-      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs"
+      class="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 backdrop-blur-xs"
       @click.self="$emit('skip')"
     >
       <div
         role="dialog"
         aria-modal="true"
         :aria-label="t('feedback.title')"
-        class="w-full max-w-md rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl p-5 space-y-4"
+        class="w-full max-w-md rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-xl p-3.5 sm:p-5 space-y-3 sm:space-y-4"
       >
         <!-- Header -->
         <div class="flex items-start justify-between gap-3">

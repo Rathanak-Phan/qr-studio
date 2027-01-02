@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+  <div class="p-2.5 sm:p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-2 sm:space-y-3">
     <!-- URL -->
     <template v-if="activeType === 'url'">
       <label class="block text-xs font-medium text-zinc-700 dark:text-zinc-300">{{ t("generator.form.websiteUrl") }}</label>

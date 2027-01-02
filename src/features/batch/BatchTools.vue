@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-4">
+  <div class="space-y-2.5 sm:space-y-4">
     <!-- Mode Switcher -->
     <div class="inline-flex p-1 rounded-md bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
       <button
@@ -30,7 +30,7 @@
 
     <!-- BATCH GENERATOR -->
     <div v-if="mode === 'generate'" class="space-y-4">
-      <div class="p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-3">
+      <div class="p-2.5 sm:p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-2 sm:space-y-3">
         <label class="block text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
           {{ t("batch.onePerLine") }}
         </label>

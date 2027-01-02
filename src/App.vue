@@ -2,12 +2,12 @@
   <div class="min-h-[100dvh] flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors">
     <!-- Top Header -->
     <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200 dark:border-zinc-800/90">
-      <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <div class="max-w-5xl mx-auto px-2 sm:px-6 h-11 sm:h-14 flex items-center justify-between gap-1.5 sm:gap-2">
         <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
           <img
             src="/logo.png"
             alt="Rathanak Phan Logo"
-            class="w-8 h-8 sm:w-9 sm:h-9 rounded-md object-cover bg-black border border-zinc-200 dark:border-zinc-700 shadow-xs shrink-0"
+            class="w-7 h-7 sm:w-9 sm:h-9 rounded-md object-cover bg-black border border-zinc-200 dark:border-zinc-700 shadow-xs shrink-0"
           />
           <div class="flex items-baseline gap-2 min-w-0">
             <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">QR Studio</h1>
@@ -75,7 +75,7 @@
     </header>
 
     <!-- Main Container -->
-    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4">
+    <main class="flex-1 w-full max-w-5xl mx-auto px-1.5 sm:px-6 py-2 sm:py-5 space-y-2.5 sm:space-y-4">
       <SharedImageViewer v-if="sharedImage" :image="sharedImage" @close="closeSharedImage" />
 
       <template v-else>
@@ -104,7 +104,7 @@
           </button>
         </nav>
 
-        <section class="bg-white dark:bg-zinc-900/75 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3.5 sm:p-5 shadow-xs">
+        <section class="bg-white dark:bg-zinc-900/75 border border-zinc-200 dark:border-zinc-800 rounded-lg p-2.5 sm:p-5 shadow-xs">
           <QrGenerator v-if="activeTab === 'generate'" :prefill="generatorPrefill" />
           <QrScanner v-else-if="activeTab === 'scan'" />
           <BatchTools v-else-if="activeTab === 'batch'" />
@@ -114,8 +114,8 @@
     </main>
 
     <!-- Footer (extra bottom padding on mobile for bottom nav bar) -->
-    <footer class="mt-6 sm:mt-8 pb-20 sm:pb-0 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/60 dark:bg-zinc-950/80">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+    <footer class="mt-4 sm:mt-8 pb-16 sm:pb-0 border-t border-zinc-200 dark:border-zinc-800/90 bg-white/60 dark:bg-zinc-950/80">
+      <div class="max-w-5xl mx-auto px-2.5 sm:px-6 py-3.5 sm:py-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 sm:gap-4 text-xs text-zinc-500 dark:text-zinc-400">
         <div class="space-y-2 flex-1">
           <div class="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
             <QrCode class="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -161,15 +161,15 @@
     <nav
       v-if="!sharedImage"
       aria-label="Mobile navigation"
-      class="sm:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-white/95 dark:bg-zinc-950/95 border-t border-zinc-200 dark:border-zinc-800 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      class="sm:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-white/95 dark:bg-zinc-950/95 border-t border-zinc-200 dark:border-zinc-800 px-1.5 pt-1 pb-[max(0.35rem,env(safe-area-inset-bottom))]"
     >
-      <div class="grid grid-cols-4 gap-1">
+      <div class="grid grid-cols-4 gap-0.5">
         <button
           v-for="tItem in tabs"
           :key="tItem.id"
           type="button"
           @click="activeTab = tItem.id"
-          class="relative flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-md text-[11px] font-medium transition-colors cursor-pointer"
+          class="relative flex flex-col items-center justify-center gap-0.5 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer"
           :class="
             activeTab === tItem.id
               ? 'text-blue-600 dark:text-blue-400 bg-blue-50/80 dark:bg-blue-500/10'

@@ -69,7 +69,7 @@ export default {
         shapes: "រូបរាង",
         colors: "ពណ៌",
         logo: "ឡូហ្គោ",
-        frame: "ស៊ុម និងបោះពុម្ព",
+        frame: "ស៊ុម/បោះពុម្ព",
       },
       bodyPattern: "រាងចំណុចខាងក្នុង",
       eyeFrame: "ស៊ុមភ្នែកជ្រុង",

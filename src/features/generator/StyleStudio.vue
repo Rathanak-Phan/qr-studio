@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-3.5">
+  <div class="p-2.5 sm:p-4 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-2.5 sm:space-y-3">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-1.5">
         <Palette class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
@@ -13,15 +13,15 @@
       </button>
     </div>
 
-    <!-- All Style Presets (Wrapping Pills with Live Color Swatch) -->
-    <div class="flex flex-wrap gap-1.5">
+    <!-- All Style Presets: 1-row swipe strip on phone, wrapping grid on tablet/desktop -->
+    <div class="flex overflow-x-auto no-scrollbar gap-1 sm:gap-1.5 pb-0.5 sm:pb-0 sm:flex-wrap sm:overflow-visible">
       <button
         v-for="sp in STYLE_PRESETS"
         :key="sp.name"
         type="button"
         :title="sp.name"
         @click="selectPreset(sp)"
-        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all cursor-pointer"
+        class="shrink-0 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-md text-[11px] font-medium border transition-all cursor-pointer"
         :class="
           activePreset === sp.name
             ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
@@ -32,7 +32,7 @@
           class="w-2.5 h-2.5 rounded-full border border-black/15 shrink-0"
           :style="{ backgroundColor: sp.frameColor || sp.fgColor }"
         ></span>
-        <span>{{ sp.name }}</span>
+        <span class="whitespace-nowrap">{{ sp.name }}</span>
       </button>
     </div>
 
@@ -43,7 +43,7 @@
         :key="st.id"
         type="button"
         @click="activeTab = st.id"
-        class="py-1.5 px-2 rounded text-xs font-medium transition-colors cursor-pointer"
+        class="py-1.5 px-1 sm:px-2 rounded text-[11px] sm:text-xs font-medium transition-colors cursor-pointer whitespace-nowrap truncate"
         :class="
           activeTab === st.id
             ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
@@ -55,16 +55,16 @@
     </div>
 
     <!-- SUB-TAB 1: SHAPES -->
-    <div v-if="activeTab === 'shapes'" class="space-y-3">
+    <div v-if="activeTab === 'shapes'" class="space-y-2 sm:space-y-3">
       <div>
-        <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1.5">{{ t("generator.style.bodyPattern") }}</label>
-        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+        <label class="block text-[11px] text-zinc-500 dark:text-zinc-400 mb-1 sm:mb-1.5">{{ t("generator.style.bodyPattern") }}</label>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1 sm:gap-1.5">
           <button
             v-for="opt in DOT_OPTIONS"
             :key="opt.id"
             type="button"
             @click="style.dotStyle = opt.id"
-            class="py-2 px-2 rounded-md border text-xs font-medium transition-all cursor-pointer text-center"
+            class="py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-md border text-xs font-medium transition-all cursor-pointer text-center"
             :class="
               style.dotStyle === opt.id
                 ? 'bg-blue-600 text-white border-blue-600'

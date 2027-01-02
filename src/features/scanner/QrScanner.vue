@@ -1,7 +1,7 @@
 <template>
-  <div class="space-y-4">
+  <div class="space-y-2.5 sm:space-y-4">
     <!-- Camera Controls Bar -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-2.5 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2 sm:p-2.5 rounded-lg bg-zinc-50/80 dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800">
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
@@ -72,7 +72,7 @@
       @dragover.prevent="isDragging = true"
       @dragleave.prevent="isDragging = false"
       @drop.prevent="handleDrop"
-      class="p-3.5 rounded-lg border border-dashed transition-colors flex flex-col sm:flex-row items-center justify-between gap-3"
+      class="p-2.5 sm:p-3.5 rounded-lg border border-dashed transition-colors flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3"
       :class="isDragging ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/30' : 'border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-zinc-950/50'"
     >
       <div class="flex items-center gap-3 text-xs text-zinc-600 dark:text-zinc-400">

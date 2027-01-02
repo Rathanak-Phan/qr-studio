@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full md:w-auto flex items-center gap-3 p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 shadow-xs shrink-0">
+  <div class="w-full md:w-auto flex items-center gap-2.5 sm:gap-3 p-2 sm:p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 shadow-xs shrink-0">
     <!-- Scannable Portfolio QR -->
     <a
       :href="PORTFOLIO_URL"
