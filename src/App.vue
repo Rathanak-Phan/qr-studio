@@ -110,6 +110,8 @@
           <BatchTools v-else-if="activeTab === 'batch'" />
           <HistoryPanel v-else-if="activeTab === 'history'" @use-in-generator="loadIntoGenerator" />
         </section>
+
+        <SeoGuideSection />
       </template>
     </main>
 
@@ -223,6 +225,7 @@ import HistoryPanel from "./features/history/HistoryPanel.vue";
 import SharedImageViewer from "./features/shared/SharedImageViewer.vue";
 import PortfolioCard from "./features/shared/PortfolioCard.vue";
 import FeedbackModal from "./features/shared/FeedbackModal.vue";
+import SeoGuideSection from "./features/shared/SeoGuideSection.vue";
 import { useTheme } from "./composables/useTheme";
 import { useHistory } from "./composables/useHistory";
 import { useToast } from "./composables/useToast";

@@ -198,4 +198,42 @@ export default {
     thanks: "Thank you! Your feedback has been sent.",
     fallbackMail: "Opening your email app to send feedback...",
   },
+  seoGuide: {
+    heading: "Free Offline QR Code Generator & Scanner (ISO/IEC 18004:2024)",
+    intro:
+      "QR Studio is a 100% free, client-side Progressive Web App (PWA) for generating permanent static QR codes with custom Kbach Khmer frames, center logos, and vector SVG/PDF export — plus inspecting KHQR/EMVCo payments and scanning 1D/2D barcodes privately offline.",
+    highlights: [
+      {
+        title: "6 Traditional Khmer Frames",
+        desc: "Style QR codes with Kbach Khmer, Royal Gold, Angkor Emerald, Palace Spire, Ribbon Cartouche, and Lotus Lace plus custom top/bottom labels.",
+      },
+      {
+        title: "16 Payload Types & Batch Mode",
+        desc: "Create URL, Wi-Fi (WPA/WPA3), vCard, MECARD, Event (.ics), Email, SMS, WhatsApp, Geo, 2FA, Crypto, SEPA, GS1 Digital Link, and up to 50 batch QR codes.",
+      },
+      {
+        title: "KHQR / EMVCo & Quishing Shield",
+        desc: "Decode KHQR, PromptPay, VietQR, Pix & UPI with CRC-16 validation, and block phishing shorteners, punycode spoofs, and unsafe scripts.",
+      },
+    ],
+    faqHeading: "Frequently Asked Questions",
+    faqs: [
+      {
+        q: "Is QR Studio 100% free and offline?",
+        a: "Yes. No signup, no subscriptions, and no watermarks. After your first visit, QR Studio works completely offline as an installable PWA.",
+      },
+      {
+        q: "Do static QR codes created here expire?",
+        a: "Never. Every QR code follows the open ISO/IEC 18004:2024 standard and embeds your data directly with unlimited scans forever.",
+      },
+      {
+        q: "Can I export print-ready Vector SVG with Khmer frames and logos?",
+        a: "Yes. All custom dot patterns, gradients, center logos (auto ECC Level H), top/bottom text, and Khmer frames export cleanly to PNG, Vector SVG, and Print/PDF.",
+      },
+      {
+        q: "Is my data private when creating Wi-Fi or 2FA QR codes?",
+        a: "Yes. All encoding and scanning happen locally inside your browser — nothing is uploaded to any server, and 2FA secrets are never stored in history.",
+      },
+    ],
+  },
 };
