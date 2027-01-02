@@ -5,18 +5,44 @@ import km from "../locales/km";
 const LANG_KEY = "qr-studio-lang";
 const messages = { en, km };
 
+function detectCambodiaOrKhmer() {
+  try {
+    if (typeof navigator !== "undefined") {
+      const langs = [
+        ...(Array.isArray(navigator.languages) ? navigator.languages : []),
+        navigator.language || "",
+      ];
+      if (langs.some((l) => /^km\b|-kh\b/i.test(String(l)))) {
+        return true;
+      }
+    }
+    if (typeof Intl !== "undefined") {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      if (/^Asia\/Phnom_Penh$/i.test(tz)) {
+        return true;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return false;
+}
+
 function getInitialLocale() {
   try {
+    // 1. Explicit URL parameter (?lang=km or ?lang=en) always wins (great for Googlebot & links)
     if (typeof window !== "undefined") {
       const param = new URLSearchParams(window.location.search).get("lang");
       if (param === "km" || param === "en") return param;
     }
+    // 2. Saved manual preference
     const saved = localStorage.getItem(LANG_KEY);
     if (saved === "km" || saved === "en") return saved;
   } catch {
     // ignore
   }
-  return "km";
+  // 3. Auto-detect: Cambodia / Khmer -> km, everyone else -> en
+  return detectCambodiaOrKhmer() ? "km" : "en";
 }
 
 const locale = ref(getInitialLocale());
@@ -55,8 +81,9 @@ function applySeoAndLang(lang) {
   if (typeof window !== "undefined") {
     const base = window.location.origin + window.location.pathname;
     setLink("canonical", `${base}?lang=${lang}`);
-    setLink("alternate", `${base}?lang=en`, "en");
+    setLink("alternate", `${base}?lang=km`, "km-KH");
     setLink("alternate", `${base}?lang=km`, "km");
+    setLink("alternate", `${base}?lang=en`, "en");
     setLink("alternate", base, "x-default");
   }
 }

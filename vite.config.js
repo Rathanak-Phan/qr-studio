@@ -18,7 +18,7 @@ export default defineConfig({
         theme_color: "#2563eb",
         background_color: "#0f172a",
         display: "standalone",
-        start_url: "/?lang=km",
+        start_url: "/",
         icons: [
           {
             src: "/logo.png",
