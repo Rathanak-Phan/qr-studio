@@ -9,6 +9,7 @@ export default {
     clientSide: "ដំណើរការក្នុងកម្មវិធី 100%",
     install: "ដំឡើងកម្មវិធី",
     offline: "គ្មានអ៊ីនធឺណិត",
+    reportFeedback: "រាយការណ៍/មតិ",
     tabs: {
       generate: "បង្កើត QR",
       scan: "ស្កេន QR",

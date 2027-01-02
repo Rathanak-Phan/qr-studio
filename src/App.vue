@@ -41,6 +41,17 @@
             {{ t("app.offline") }}
           </span>
 
+          <!-- Quick Report / Feedback Button -->
+          <button
+            type="button"
+            @click="showFeedback = true"
+            :title="t('app.reportFeedback')"
+            class="inline-flex items-center gap-1 px-2 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 text-xs font-medium text-zinc-600 dark:text-zinc-300 transition-colors cursor-pointer"
+          >
+            <MessageSquareHeart class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            <span class="hidden sm:inline">{{ t("app.reportFeedback") }}</span>
+          </button>
+
           <!-- EN / ខ្មែរ Language Switcher -->
           <div class="inline-flex items-center rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900 p-0.5 text-xs">
             <button

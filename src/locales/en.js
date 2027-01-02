@@ -9,6 +9,7 @@ export default {
     clientSide: "100% Client-Side",
     install: "Install",
     offline: "Offline",
+    reportFeedback: "Feedback",
     tabs: {
       generate: "Generate",
       scan: "Scan",
